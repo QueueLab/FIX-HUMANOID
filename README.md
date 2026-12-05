@@ -36,6 +36,36 @@ Isaac Lab offers a comprehensive set of tools and environments designed to facil
 - **Sensors**: RGB/depth/segmentation cameras, camera annotations, IMU, contact sensors, ray casters.
 
 
+## Fluidity index: Next Generation super-intelligence benchmarks
+
+This repository includes an experimental G1 energy-aware locomotion task,
+registered as `Isaac-Velocity-Energy-G1-v0`. It extends flat-velocity locomotion
+with resource constraints, allowing policies to be compared while tracking
+commanded velocity. See the [environment implementation](source/isaaclab_tasks/isaaclab_tasks/manager_based/locomotion/velocity/config/g1_energy/env.py),
+[configuration](source/isaaclab_tasks/isaaclab_tasks/manager_based/locomotion/velocity/config/g1_energy/env_cfg.py),
+and [custom MDP terms](source/isaaclab_tasks/isaaclab_tasks/manager_based/locomotion/velocity/config/g1_energy/mdp/).
+
+The task's current mechanics are:
+
+- **Battery drain:** proportional to the sum of absolute applied joint torques.
+- **Tokens and charging:** good velocity tracking earns tokens; tokens can fully
+  recharge the battery when the robot is within range of the station at the
+  environment origin. Battery level and token count are policy observations.
+- **Episode end and metrics:** the default timeout is 60 seconds, battery
+  depletion terminates an episode, and reset logs include `Metrics/avg_battery`
+  and `Metrics/avg_tokens`.
+
+**Interpretation:** this is a simulation resource-management benchmark, not a
+measurement of physical energy in joules or real-world robot runtime. The drain
+rule uses absolute torque rather than mechanical work (`torque × joint
+velocity`). The energy-efficiency commit adds an environment, not reported
+evaluation results or a computed Fluidity Index score. Treat results as relative
+comparisons under a fixed simulator and task configuration, with the policy,
+checkpoint, and seeds reported—not as hardware energy-efficiency claims. The task name is benchmark framing; it should
+not be conflated with the paper's formal metric: [*Fluidity Index:
+Next-Generation Super-intelligence Benchmarks* (arXiv:2510.20636)](https://arxiv.org/abs/2510.20636).
+
+
 ## Getting Started
 
 ### Documentation
