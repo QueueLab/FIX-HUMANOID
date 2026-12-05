@@ -65,8 +65,8 @@ checkpoint, and seeds reported—not as hardware energy-efficiency claims. The t
 not be conflated with the paper's formal metric: [*Fluidity Index:
 Next-Generation Super-intelligence Benchmarks* (arXiv:2510.20636)](https://arxiv.org/abs/2510.20636).
 
-<img width="2316" height="904" alt="Screenshot_20261205_114815_YouTube" src="https://github.com/user-attachments/assets/b2b59d54-e744-467f-9580-5a506ca014ee" />
 
+<img width="2316" height="904" alt="Screenshot_20261205_114826_YouTube" src="https://github.com/user-attachments/assets/6e1c2c72-a390-42b6-8631-7e9c997816e8" />
 
 ## Getting Started
 
